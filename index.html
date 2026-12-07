@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROYECTO 3000 — STARK INDUSTRIES</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  --red: #c51f2b;
+  --red2: #ff3c42;
+  --gold: #e6b85c;
+  --blue: #55dfff;
+  --white: #f3f5f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% 30%, #202832, #0b0e13 42%, #050609);
+  color: var(--white);
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 36px 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.screen.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: appear .7s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wrap {
+  width: min(1050px, 100%);
+  margin: auto;
+}
+
+.eyebrow, .brand, .tag {
+  font-family: Orbitron, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  font-size: 11px;
+  color: var(--gold);
+  text-align: center;
+}
+
+.brand {
+  font-size: 16px;
+  letter-spacing: .3em;
+  color: #d6dce2;
+  text-align: center;
+}
+
+h1, h2, h3 {
+  font-family: Orbitron, sans-serif;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(32px, 7vw, 76px);
+  margin: 20px 0;
+}
+
+h2 {
+  font-size: clamp(24px, 4vw, 42px);
+}
+
+p {
+  font-size: 19px;
+  line-height: 1.55;
+  color: #c4cbd2;
+}
+
+.gold { color: var(--gold); }
+.blue { color: var(--blue); }
+
+.panel {
+  background: linear-gradient(145deg, #17212bdf, #090d13f2);
+  border: 1px solid #77818b55;
+  box-shadow: 0 20px 70px #0009;
+  border-radius: 18px;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.center { text-align: center; }
+
+.btn {
+  font-family: Orbitron, sans-serif;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 15px 24px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(100deg, #8f171e, #c62c30);
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.btn.secondary {
+  background: #111820;
+  border-color: #65717c;
+}
+
+.btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.jarvis {
+  border-left: 3px solid var(--blue);
+  padding: 12px 18px;
+  background: #0b1922aa;
+  color: #c9f6ff;
+  font-size: 19px;
+  margin: 24px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin: 28px 0;
+}
+
+.module {
+  padding: 22px;
+  background: #0b1118;
+  border: 1px solid #52606c66;
+  border-radius: 10px;
+}
+
+.module h3 {
+  font-size: 14px;
+  color: var(--gold);
+}
+
+.status {
+  color: #8ef0c2;
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+}
+
+.reactor {
+  width: 190px;
+  height: 190px;
+  margin: 24px auto;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #b9f7ff 0 7%,
+    #42d9ff 8% 13%,
+    #0a5d83 14% 22%,
+    #07131d 23% 45%,
+    #b9c6cf 46% 50%,
+    #18222c 51% 62%,
+    transparent 63%
+  );
+  filter: drop-shadow(0 0 16px #4bdfff99);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  50% {
+    filter: drop-shadow(0 0 32px #4bdffff0);
+    transform: scale(1.035);
+  }
+}
+
+.suit-stage {
+  height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.suit {
+  position: relative;
+  width: 210px;
+  height: 340px;
+}
+
+.helmet {
+  position: absolute;
+  top: 0;
+  left: 65px;
+  width: 80px;
+  height: 88px;
+  background: linear-gradient(110deg, #7b1018, #e33c36, #8b151b);
+  border: 3px solid var(--gold);
+  border-radius: 38% 38% 30% 30%;
+  opacity: 0;
+  transform: translateY(-90px);
+  transition: 1s;
+}
+
+.helmet:before {
+  content: "";
+  position: absolute;
+  top: 35px;
+  left: 8px;
+  width: 58px;
+  height: 12px;
+  background: linear-gradient(90deg, #8ff5ff, #fff, #8ff5ff);
+  box-shadow: 0 0 12px var(--blue);
+}
+
+.torso {
+  position: absolute;
+  top: 91px;
+  left: 42px;
+  width: 126px;
+  height: 125px;
+  background: linear-gradient(110deg, #70121a, #d52c30, #76141b);
+  border: 3px solid #d9a84f;
+  clip-path: polygon(18% 0,82% 0,100% 22%,88% 100%,12% 100%,0 22%);
+  opacity: 0;
+  transform: scale(.5);
+  transition: 1s;
+}
+
+.core {
+  position: absolute;
+  top: 130px;
+  left: 89px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #baf8ff;
+  border: 7px solid #47cdeb;
+  box-shadow: 0 0 20px var(--blue);
+  opacity: 0;
+  transition: 1s;
+}
+
+.arm, .leg {
+  position: absolute;
+  background: linear-gradient(90deg, #80151d, #d73532, #7a121a);
+  border: 3px solid #d6a34d;
+  opacity: 0;
+  transition: 1s;
+}
+
+.arm {
+  top: 103px;
+  width: 48px;
+  height: 116px;
+  border-radius: 20px;
+}
+
+.arm.left { left: 0; transform: translateX(-90px); }
+.arm.right { right: 0; transform: translateX(90px); }
+
+.leg {
+  top: 211px;
+  width: 54px;
+  height: 120px;
+  border-radius: 12px 12px 22px 22px;
+}
+
+.leg.left { left: 45px; transform: translateY(80px); }
+.leg.right { right: 45px; transform: translateY(80px); }
+
+.suit.assembled .helmet,
+.suit.assembled .torso,
+.suit.assembled .core,
+.suit.assembled .arm,
+.suit.assembled .leg {
+  opacity: 1;
+  transform: none;
+}
+
+.progress {
+  height: 3px;
+  background: #29313a;
+  margin: 14px 0 28px;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  width: 0;
+  transition: width .5s;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  color: #aab4be;
+}
+
+.toggle {
+  position: fixed;
+  right: 16px;
+  top: 14px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+
+.toggle button {
+  font-size: 10px;
+  padding: 8px;
+  background: #101820;
+  border: 1px solid #64717b;
+  color: white;
+  cursor: pointer;
+}
+
+.final-message {
+  font-size: 26px;
+  line-height: 1.65;
+  max-width: 800px;
+  margin: 30px auto;
+  color: #f2e8d7;
+}
+
+.signature {
+  font-size: 23px;
+  color: var(--gold);
+  font-style: italic;
+}
+
+@media(max-width:600px) {
+  .panel { padding: 24px 18px; }
+  .topline { font-size: 8px; }
+}
+</style>
+</head>
+
+<body>
+<div class="toggle">
+  <button id="voiceToggle" onclick="toggleVoice()">VOZ: OFF</button>
+  <button id="soundToggle" onclick="toggleSound()">SONIDO: OFF</button>
+</div>
+
+<section class="screen active" id="intro">
+<div class="wrap panel center">
+  <div class="brand">STARK INDUSTRIES</div>
+  <div class="eyebrow">DIVISIÓN DE PROYECTOS ESPECIALES · ACCESO RESTRINGIDO</div>
+
+  <h1>HOY SERÁS<br><span class="gold">TONY STARK.</span></h1>
+
+  <p>
+  Hay días en los que uno simplemente recibe un regalo.
+  Y hay otros en los que debe ponerse una armadura.
+  Hoy has sido seleccionado para una misión especial.
+  Tendrás acceso a tecnología Stark, un laboratorio de
+  última generación y un proyecto que lleva tu nombre.
+  </p>
+
+  <div class="tag gold">PROYECTO 3000 · CONFIDENCIAL</div>
+
+  <h2>¿ESTÁS PREPARADO, SR. STARK?</h2>
+
+  <div class="controls">
+    <button class="btn" onclick="go('lab',1)">
+      INICIAR EXPERIENCIA
+    </button>
+  </div>
+</div>
+</section>
+
+<section class="screen" id="lab">
+<div class="wrap">
+<div class="topline">
+  <span>STARK INDUSTRIES / LAB 01</span>
+  <span>PROYECTO 3000</span>
+</div>
+<div class="progress"><span id="bar1"></span></div>
+
+<div class="panel center">
+  <div class="eyebrow">SISTEMA DE BIENVENIDA</div>
+  <h2>LABORATORIO <span class="gold">ACTIVO</span></h2>
+
+  <div class="jarvis">
+  J.A.R.V.I.S.: Bienvenido, señor Stark.
+  El laboratorio está preparado.
+  Tenemos un proyecto especial esperando por usted.
+  </div>
+
+  <div class="grid">
+    <div class="module">
+      <div class="status">● SISTEMA ONLINE</div>
+      <h3>INTELIGENCIA ARTIFICIAL</h3>
+      <p>J.A.R.V.I.S. está a su disposición para asistirlo.</p>
+    </div>
+
+    <div class="module">
+      <div class="status">● ACCESO CONCEDIDO</div>
+      <h3>ARCHIVO 3000</h3>
+      <p>Un proyecto confidencial diseñado especialmente para usted.</p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" onclick="go('reactor',2)">
+      ANALIZAR ENERGÍA
+    </button>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="reactor">
+<div class="wrap">
+<div class="topline">
+  <span>STARK INDUSTRIES / ENERGY CORE</span>
+  <span>02 — ANÁLISIS</span>
+</div>
+<div class="progress"><span id="bar2"></span></div>
+
+<div class="panel center">
+  <div class="eyebrow">FUENTE DE ENERGÍA DETECTADA</div>
+  <h2>REACTOR <span class="blue">ARC</span></h2>
+
+  <div class="reactor"></div>
+
+  <p>
+  El núcleo está estable. Su energía no proviene únicamente
+  de tecnología: hay algo especial impulsando este proyecto.
+  </p>
+
+  <div class="jarvis">
+  J.A.R.V.I.S.: Lectura completada. La energía del reactor
+  supera los parámetros habituales. Recomiendo continuar,
+  señor Stark.
+  </div>
+
+  <div class="controls">
+    <button class="btn" onclick="go('armor',3)">
+      INICIAR ENSAMBLAJE
+    </button>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="armor">
+<div class="wrap">
+<div class="topline">
+  <span>STARK INDUSTRIES / ARMOR BAY</span>
+  <span>03 — ENSAMBLAJE</span>
+</div>
+<div class="progress"><span id="bar3"></span></div>
+
+<div class="panel center">
+  <div class="eyebrow">UNIDAD MARK 3000</div>
+  <h2>ENSAMBLAJE DE <span class="gold">ARMADURA</span></h2>
+
+  <div class="suit-stage">
+    <div class="suit" id="suit">
+      <div class="helmet"></div>
+      <div class="torso"></div>
+      <div class="core"></div>
+      <div class="arm left"></div>
+      <div class="arm right"></div>
+      <div class="leg left"></div>
+      <div class="leg right"></div>
+    </div>
+  </div>
+
+  <p id="assemblyText">
+  Piezas preparadas. Esperando autorización del señor Stark.
+  </p>
+
+  <div class="jarvis">
+  J.A.R.V.I.S.: La armadura está lista para ensamblarse.
+  Iniciando secuencia cuando usted lo indique.
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="assembleBtn" onclick="assemble()">
+      ENSAMBLAR ARMADURA
+    </button>
+
+    <button class="btn secondary" id="nextArmor"
+      onclick="go('activate',4)" disabled>
+      CONTINUAR
+    </button>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="activate">
+<div class="wrap">
+<div class="topline">
+  <span>STARK INDUSTRIES / POWER UP</span>
+  <span>04 — ACTIVACIÓN</span>
+</div>
+<div class="progress"><span id="bar4"></span></div>
+
+<div class="panel center">
+  <div class="eyebrow">SECUENCIA FINAL</div>
+  <h2>ACTIVAR <span class="blue">REACTOR ARC</span></h2>
+
+  <div class="reactor" id="reactorFinal"></div>
+
+  <p id="activationText">
+  Todos los sistemas preparados.
+  El último paso requiere su autorización.
+  </p>
+
+  <div class="jarvis">
+  J.A.R.V.I.S.: Señor Stark, energía al máximo.
+  Es momento de descubrir para qué fue creado este proyecto.
+  </div>
+
+  <div class="controls">
+    <button class="btn" onclick="activate()">
+      ACTIVAR SISTEMA
+    </button>
+
+    <button class="btn secondary" id="revealBtn"
+      onclick="go('final',5)" disabled>
+      ABRIR ARCHIVO FINAL
+    </button>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="final">
+<div class="wrap panel center">
+  <div class="brand">STARK INDUSTRIES</div>
+  <div class="eyebrow">ARCHIVO 3000 · DESTINATARIO: TONY STARK</div>
+
+  <h1>MISIÓN<br><span class="gold">COMPLETADA.</span></h1>
+
+  <div class="final-message">
+  No existen cálculos suficientes para medir cuánto te quiero.
+  Ni armaduras, ni tecnología, ni inteligencia artificial
+  podrían encontrar una cifra que lo explique.
+  Pero si Tony Stark encontró la forma de decirlo en tres
+  palabras, yo también tengo las mías:
+
+  <br><strong class="gold">TE AMO 3 MILLONES.</strong>
+  </div>
+
+  <div class="signature">— Tu pekitas &lt;3</div>
+
+  <div class="controls">
+    <button class="btn secondary" onclick="restart()">
+      VOLVER AL INICIO
+    </button>
+  </div>
+</div>
+</section>
+<script>
+let voiceOn = false;
+let soundOn = false;
+let audioCtx = null;
+
+function go(id,n) {
+  document.querySelectorAll('.screen').forEach(s =>
+    s.classList.remove('active')
+  );
+
+  document.getElementById(id).classList.add('active');
+
+  for(let i=1;i<=4;i++) {
+    let b = document.getElementById('bar'+i);
+    if(b) b.style.width = (n>i ? 100 : n===i ? ((n-1)*25) : 0)+'%';
+  }
+
+  window.scrollTo(0,0);
+  beep(520,.08);
+
+  if(id==='lab') {
+    speak('Bienvenido, señor Stark. El laboratorio está preparado. Tenemos un proyecto especial esperando por usted.');
+  }
+
+  if(id==='final') {
+    speak('Misión completada, señor Stark. Archivo final desbloqueado.');
+  }
+}
+
+function assemble() {
+  document.getElementById('suit').classList.add('assembled');
+
+  document.getElementById('assemblyText').textContent =
+    'Ensamblaje completado. Armadura MARK 3000 lista.';
+
+  document.getElementById('assembleBtn').disabled = true;
+  document.getElementById('nextArmor').disabled = false;
+
+  beep(760,.18);
+  setTimeout(() => beep(920,.2),220);
+
+  speak('Ensamblaje completado. Armadura lista, señor Stark.');
+}
+
+function activate() {
+  document.getElementById('activationText').textContent =
+    'REACTOR ARC ACTIVADO. TODOS LOS SISTEMAS FUNCIONAN AL CIEN POR CIENTO.';
+
+  document.getElementById('revealBtn').disabled = false;
+
+  document.getElementById('reactorFinal').style.transform = 'scale(1.12)';
+
+  beep(880,.25);
+  setTimeout(() => beep(1100,.3),250);
+
+  speak('Reactor activado. Proyecto tres mil listo para su revelación.');
+}
+
+function toggleVoice() {
+  voiceOn = !voiceOn;
+
+  document.getElementById('voiceToggle').textContent =
+    'VOZ: ' + (voiceOn ? 'ON' : 'OFF');
+
+  if(!voiceOn && 'speechSynthesis' in window) {
+    speechSynthesis.cancel();
+  } else {
+    speak('Sistema de voz activado.');
+  }
+}
+
+function speak(t) {
+  if(!voiceOn || !('speechSynthesis' in window)) return;
+
+  speechSynthesis.cancel();
+
+  let u = new SpeechSynthesisUtterance(t);
+  u.lang = 'en-US';
+  u.rate = .92;
+  u.pitch = .82;
+
+  speechSynthesis.speak(u);
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+
+  document.getElementById('soundToggle').textContent =
+    'SONIDO: ' + (soundOn ? 'ON' : 'OFF');
+
+  if(soundOn) beep(650,.12);
+}
+
+function beep(freq,duration) {
+  if(!soundOn) return;
+
+  try {
+    audioCtx = audioCtx ||
+      new (window.AudioContext || window.webkitAudioContext)();
+
+    let o = audioCtx.createOscillator();
+    let g = audioCtx.createGain();
+
+    o.type = 'sine';
+    o.frequency.value = freq;
+
+    g.gain.setValueAtTime(.045,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(
+      .001,audioCtx.currentTime+duration
+    );
+
+    o.connect(g);
+    g.connect(audioCtx.destination);
+
+    o.start();
+    o.stop(audioCtx.currentTime+duration);
+
+  } catch(e) {}
+}
+
+function restart() {
+  document.getElementById('suit').classList.remove('assembled');
+
+  document.getElementById('assemblyText').textContent =
+    'Piezas preparadas. Esperando autorización del señor Stark.';
+
+  document.getElementById('assembleBtn').disabled = false;
+  document.getElementById('nextArmor').disabled = true;
+
+  document.getElementById('activationText').textContent =
+    'Todos los sistemas preparados. El último paso requiere su autorización.';
+
+  document.getElementById('revealBtn').disabled = true;
+
+  go('intro',0);
+}
+</script>
+
+</body>
+</html>
